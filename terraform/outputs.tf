@@ -1,9 +1,5 @@
 output "public_ip" {
-  value = aws_instance.web.public_ip
-}
-
-output "public_dns" {
-  value = aws_instance.web.public_dns
+  value = module.compute.public_ip
 }
 
 output "ssh_user" {
@@ -11,5 +7,5 @@ output "ssh_user" {
 }
 
 output "ssh_key_path" {
-  value = "${path.module}/id_rsa"
+  value = module.keypair.private_key_path
 }
