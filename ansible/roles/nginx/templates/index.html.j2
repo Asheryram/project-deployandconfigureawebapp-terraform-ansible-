@@ -1,11 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terraform + Ansible Web App</title>
+  <style>
+    body { font-family: sans-serif; background: linear-gradient(135deg,#74ebd5,#acb6e5); display:flex; justify-content:center; align-items:center; height:100vh; }
+    .card { background: rgba(255,255,255,0.2); border-radius:16px; padding:40px; width:350px; color:#fff; text-align:center; backdrop-filter:blur(10px);}
+    h1 { margin-bottom:20px; }
+    .info { text-align:left; margin-top:20px; background: rgba(255,255,255,0.1); border-radius:12px; padding:15px; }
+    .info span { font-weight:bold; }
+  </style>
 </head>
 <body>
-  <h1>🚀 Deployment Successful</h1>
-  <p>Provisioned with Terraform</p>
-  <p>Configured with Ansible</p>
+  <div class="card">
+    <h1>🚀 Deployment Successful</h1>
+    <p>Provisioned with Terraform</p>
+    <p>Configured with Ansible</p>
+
+    <div class="info">
+      <p><span>Instance ID:</span> {{ instance_id }}</p>
+      <p><span>Public IP:</span> {{ public_ip }}</p>
+      <p><span>Private IP:</span> {{ private_ip }}</p>
+      <p><span>Instance Type:</span> {{ instance_type }}</p>
+      <p><span>Region:</span> {{ region }}</p>
+    </div>
+  </div>
 </body>
 </html>

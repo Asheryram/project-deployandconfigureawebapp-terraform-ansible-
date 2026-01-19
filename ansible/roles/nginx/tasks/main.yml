@@ -13,6 +13,12 @@
   ansible.builtin.template:
     src: index.html.j2
     dest: /usr/share/nginx/html/index.html
+  vars:
+    instance_id: "{{ hostvars[inventory_hostname]['instance_id'] | default('N/A') }}"
+    public_ip: "{{ hostvars[inventory_hostname]['ansible_host'] | default(inventory_hostname) }}"
+    private_ip: "{{ hostvars[inventory_hostname]['private_ip'] | default('N/A') }}"
+    instance_type: "{{ hostvars[inventory_hostname]['instance_type'] | default('t2.micro') }}"
+    region: "{{ hostvars[inventory_hostname]['region'] | default('eu-central-1') }}" 
   notify: restart nginx
   become: yes
 
