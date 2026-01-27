@@ -6,6 +6,8 @@ This project demonstrates how to provision an EC2 instance using **Terraform** a
 
 ---
 
+![Architecture Diagram](./pics/ansible-tf.png)
+
 ## Folder Structure
 
 ```text
