@@ -16,8 +16,3 @@
     region: "{{ hostvars[inventory_hostname]['region'] | default('eu-central-1') }}"
   notify: restart nginx
   become: yes
-  tags:
-    - nginx
-    - configure
-    - deploy
-    - web

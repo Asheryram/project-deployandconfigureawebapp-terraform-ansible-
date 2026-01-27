@@ -1,31 +1,16 @@
 ---
-# Main task file - imports all individual nginx tasks with tags
-
 - name: Enable nginx repository
   ansible.builtin.import_tasks: enable_nginx_repo.yml
-  tags:
-    - nginx
-    - install
-    - repository
+  tags: ["install", "repository"]
 
 - name: Install nginx package
   ansible.builtin.import_tasks: install_nginx.yml
-  tags:
-    - nginx
-    - install
-    - package
+  tags: ["install", "package"]
 
 - name: Deploy web page content
   ansible.builtin.import_tasks: deploy_webpage.yml
-  tags:
-    - nginx
-    - configure
-    - deploy
-    - web
+  tags: ["configure", "deploy"]
 
 - name: Start and enable nginx service
   ansible.builtin.import_tasks: start_nginx_service.yml
-  tags:
-    - nginx
-    - service
-    - start
+  tags: ["service", "start"]

@@ -1,12 +1,8 @@
 ---
 # Install nginx package using yum
 
-- name: Install nginx
+- name: Install nginx package
   ansible.builtin.yum:
     name: nginx
     state: present
   become: yes
-  tags:
-    - nginx
-    - install
-    - package

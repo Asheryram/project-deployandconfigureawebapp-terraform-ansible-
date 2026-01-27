@@ -1,4 +1,5 @@
 - hosts: web
   become: yes
   roles:
-    - nginx
+    - role: nginx
+      tags: ["nginx"]

@@ -6,7 +6,3 @@
     cmd: amazon-linux-extras enable nginx1
   become: yes
   changed_when: false
-  tags:
-    - nginx
-    - install
-    - repository
