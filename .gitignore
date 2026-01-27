@@ -1,6 +1,27 @@
-.terraform/
+# Terraform files
 *.tfstate
-*.tfstate.backup
-id_rsa
-.env
+*.tfstate.*
+*.tfvars
+.terraform/
+.terraform.lock.hcl
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
 .vscode/
+.idea/
+*.swp
+*.swo
+
+# Backup files
+*.backup
+*.bak
+*.pem
+*.log
