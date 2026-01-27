@@ -1,30 +1,31 @@
-- name: Enable nginx via amazon-linux-extras
-  ansible.builtin.command:
-    cmd: amazon-linux-extras enable nginx1
-  become: yes
+---
+# Main task file - imports all individual nginx tasks with tags
 
-- name: Install nginx
-  ansible.builtin.yum:
-    name: nginx
-    state: present
-  become: yes
+- name: Enable nginx repository
+  ansible.builtin.import_tasks: enable_nginx_repo.yml
+  tags:
+    - nginx
+    - install
+    - repository
 
-- name: Deploy web page
-  ansible.builtin.template:
-    src: index.html.j2
-    dest: /usr/share/nginx/html/index.html
-  vars:
-    instance_id: "{{ hostvars[inventory_hostname]['instance_id'] | default('N/A') }}"
-    public_ip: "{{ hostvars[inventory_hostname]['ansible_host'] | default(inventory_hostname) }}"
-    private_ip: "{{ hostvars[inventory_hostname]['private_ip'] | default('N/A') }}"
-    instance_type: "{{ hostvars[inventory_hostname]['instance_type'] | default('t2.micro') }}"
-    region: "{{ hostvars[inventory_hostname]['region'] | default('eu-central-1') }}" 
-  notify: restart nginx
-  become: yes
+- name: Install nginx package
+  ansible.builtin.import_tasks: install_nginx.yml
+  tags:
+    - nginx
+    - install
+    - package
 
-- name: Enable and start nginx
-  ansible.builtin.service:
-    name: nginx
-    state: started
-    enabled: yes
-  become: yes
+- name: Deploy web page content
+  ansible.builtin.import_tasks: deploy_webpage.yml
+  tags:
+    - nginx
+    - configure
+    - deploy
+    - web
+
+- name: Start and enable nginx service
+  ansible.builtin.import_tasks: start_nginx_service.yml
+  tags:
+    - nginx
+    - service
+    - start

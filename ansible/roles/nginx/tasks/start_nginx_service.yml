@@ -1,0 +1,13 @@
+---
+# Start and enable nginx service
+
+- name: Enable and start nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: yes
+  become: yes
+  tags:
+    - nginx
+    - service
+    - start

@@ -1,0 +1,12 @@
+---
+# Enable nginx repository via amazon-linux-extras
+
+- name: Enable nginx via amazon-linux-extras
+  ansible.builtin.command:
+    cmd: amazon-linux-extras enable nginx1
+  become: yes
+  changed_when: false
+  tags:
+    - nginx
+    - install
+    - repository
